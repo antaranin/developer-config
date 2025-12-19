@@ -1,0 +1,84 @@
+" Use settings from the .vimrc
+source ~/.vimrc
+" Reload .ideavimrc
+nnoremap <leader>cc :source ~/.ideavimrc<CR>
+
+" ============================================================================
+" Plugins
+" ============================================================================
+
+set peekaboo
+set NERDTree
+set easymotion
+set switch
+
+" ============================================================================
+" IDE actions
+" ============================================================================
+"
+nnoremap K :action QuickJavaDoc<CR>
+nnoremap <leader>O :action GotoClass<CR>
+nnoremap <leader>o :action GotoFile<CR>
+nnoremap <leader>j :action RecentFiles<CR>
+nnoremap <leader>J :action EditSource<CR>
+nnoremap <leader>m :action FileStructurePopup<CR>
+nnoremap <leader>e :action GotoNextError<CR>
+nnoremap <leader>E :action GotoPreviousError<CR>
+nnoremap <leader>r :action Refactorings.QuickListPopupAction<CR>
+nnoremap <leader>n :action RenameElement<CR>
+nnoremap <leader>u :action FindUsages<CR>
+nnoremap J :action EditorJoinLines<CR>
+nnoremap [ :action MethodUp<CR>
+nnoremap ] :action MethodDown<CR>
+nnoremap ( :action MoveStatementUp<CR>
+nnoremap ) :action MoveStatementDown<CR>
+nnoremap = :action MoveElementLeft<CR>
+nnoremap _ :action MoveElementRight<CR>
+nnoremap <leader>l :action ReformatCode<CR>
+nnoremap <leader>L :action SilentCodeCleanup<CR>
+vnoremap mm :action ExtractMethod<CR>
+vnoremap <leader>c :action CommentByLineComment<CR>
+nnoremap <leader>c :action CommentByLineComment<CR>
+nnoremap <leader>i :action GotoImplementation<CR>
+nnoremap <leader>d :action GotoDeclaration<CR>
+nnoremap T :action Resume<CR>
+nnoremap <leader>g :action Generate<CR>
+nnoremap <leader>G :action AIAssistant.Editor.GenerateCodeInplace<CR>
+nnoremap <leader>R :action RiderUnitTestRepeatPreviousRunAction<CR>
+nnoremap <leader>t :action Rider.UnitTesting.RunContext<CR>
+nnoremap <leader>T :action Rider.UnitTesting.RunSolution<CR>
+nnoremap <leader>k :action RebuildSolutionAction<CR>
+nnoremap <leader>K :action Stop<CR>
+nnoremap <leader>h :action Debug<CR>
+nnoremap <leader>H :action Run<CR>
+nnoremap <leader>. :action ShowSettings<CR>
+nnoremap <leader>f :action SelectInProjectView<CR>
+nnoremap <leader>q :action ToggleLineBreakpoint<CR>
+nnoremap <leader>Q :action Debugger.RemoveAllBreakpoints<CR>
+nnoremap ; :action StepOver<CR>
+nnoremap <leader>; :action StepInto<CR>
+nnoremap <leader>: :action StepOut<CR>
+nnoremap <leader>x :action IntroduceVariable<CR>
+vnoremap <leader>x :action IntroduceVariable<CR>
+nnoremap <leader>z :action EditSourceInNewWindow<CR>
+nnoremap <leader>/ :action NextDiff<CR>
+nnoremap <leader>? :action PreviousDiff<CR>
+nnoremap <leader>< :Diff.NextChange<CR>
+nnoremap <leader>> :Diff.PrevChange<CR>
+inoremap <A-'> <C-r>
+vnoremap <A-'> <C-r>
+cnoremap <A-'> <C-r>
+
+
+" ============================================================================
+" Switch plugin setup
+" ============================================================================
+
+
+let g:switch_definitions = 'group:basic'
+nnoremap gs :Switch<CR>
+nnoremap gS :SwitchReverse<CR>
+let g:switch_custom_definitions = [
+\ switchWords(['private', 'internal', 'public']),
+\ switchNormalizedCaseWords(['GET', 'POST', 'PUT', 'DELETE'])
+\ ]
